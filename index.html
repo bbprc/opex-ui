@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OPEX UI</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <div id="tw-test" class="bg-red-500 w-40 h-10"></div>
+</head>
+  <body class="h-screen bg-gray-50 text-gray-900">
+    <div class="flex h-full">
+      <!-- Sidebar -->
+        <aside class="w-60 bg-gray-100 flex flex-col justify-between">
+        <div>
+            <!-- Logo + Text -->
+            <div class="p-4 flex items-center gap-2 text-sm font-semibold text-gray-700">
+            <img src="/logo.png" alt="OPEX AI Logo" class="w-5 h-5 object-contain" />
+            <span>OPEX AI</span>
+            </div>
+
+            <!-- Nav -->
+            <nav class="mt-2 space-y-2">
+            <!-- Home Button -->
+            <button
+                class="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-200 rounded-md"
+            >
+                <img
+                src="/home.png"
+                alt="Home icon"
+                class="w-5 h-5 object-contain"
+                />
+                <span>Home</span>
+            </button>
+
+            <!-- New Process Button -->
+            <button
+                class="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-200 rounded-md"
+            >
+                <img
+                src="/border_color.png"
+                alt="New Process icon"
+                class="w-5 h-5 object-contain"
+                />
+                <span>New Process</span>
+            </button>
+            </nav>
+        </div>
+
+        <!-- Tabs bar -->
+        <div class="mt-6 border-y border-gray-200">
+            <div class="flex items-center gap-4 px-4 py-3 bg-gray-100/60">
+            <!-- Active tab -->
+            <button
+                id="tab-files"
+                class="px-3 py-1.5 rounded-md bg-white text-gray-900 font-medium ring-1 ring-gray-200 shadow-sm"
+            >
+                Files
+            </button>
+        
+            <!-- Inactive tab -->
+            <button
+                id="tab-suggestions"
+                class="px-3 py-1.5 rounded-md text-gray-700 hover:bg-gray-200"
+            >
+                Suggestions
+            </button>
+            </div>
+        
+            <!-- Static items (not buttons for now) -->
+            <div class="py-6 space-y-6 px-6 text-gray-400 text-sm">
+            <div>Generated Files</div>
+            <div>Uploaded Files</div>
+            </div>
+        </div>
+  
+    <!-- Profile Footer -->
+    <div class="p-4 flex items-center gap-3 border-t border-gray-200">
+      <div
+        class="w-8 h-8 bg-blue-400 text-white flex items-center justify-center rounded-full text-sm font-medium"
+      >
+        C
+      </div>
+      <span class="text-sm font-medium text-gray-700">Claire Yokota</span>
+    </div>
+  </aside>
+
+      <!-- Main content -->
+      <main class="flex-1 flex flex-col">
+        <header class="h-14 border-b border-gray-200 flex items-center px-6 text-gray-800 font-medium">
+          Untitled Process 3
+        </header>
+
+        <section class="flex-1 flex flex-col items-center justify-center text-center px-4">
+          <h1 class="text-lg font-semibold text-gray-800">Hello Claire Yokota</h1>
+          <p class="text-gray-500 mt-1">What process can I help you with today?</p>
+
+          <div class="mt-8 w-full max-w-xl">
+            <div class="flex items-center bg-gray-100 rounded-full shadow-sm px-4 py-3">
+              <button id="add-btn" class="text-gray-400 mr-3 hover:text-gray-600">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor">
+                  <path d="M12 5v14M5 12h14" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </button>
+              <input id="chat-input" placeholder="Type something"
+                     class="flex-1 bg-transparent outline-none text-gray-800 placeholder-gray-400" />
+              <button id="send-btn" class="ml-3 text-gray-400 hover:text-gray-600">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor">
+                  <path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <div id="messages" class="mt-6 text-left space-y-2"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
